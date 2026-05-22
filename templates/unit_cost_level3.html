@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>УПЗ - уровень 3</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/x-icon">
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-year="{{ year }}" data-month="{{ month }}">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div><h2><i class="fas fa-chart-pie me-2"></i> Удельные затраты - компоненты 3-го уровня</h2><p class="text-muted mb-0"><i class="far fa-calendar-alt me-1"></i> Период: {{ month }}.{{ year }}</p></div>
+        <div><a href="/unit_cost/level2?year={{ year }}&month={{ month }}&parent={{ level1_parent }}&department_id={{ selected_department_id }}" class="btn btn-back btn-back-unit"><i class="fas fa-arrow-left me-1"></i> Назад (уровень 2)</a></div>
+    </div>
+    <div class="alert alert-info"><i class="fas fa-info-circle me-1"></i> ℹ️ Детализация компонента: <strong>{{ parent_name or parent_code or 'выбранный компонент' }}</strong></div>
+    {% if has_level3 %}
+        <div class="card"><div class="card-header bg-white"><h5 class="mb-0"><i class="fas fa-chart-line me-1"></i> Максимальная детализация УПЗ (3-й уровень)</h5></div><div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead class="table-light">
+                        <tr><th><i class="fas fa-chart-simple me-1"></i> Компонент</th><th><i class="fas fa-percent me-1"></i> УПЗ (%)</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for comp in components %}
+                            <tr>
+                                <td><strong><i class="fas fa-chart-simple me-1"></i> {{ comp.name }}</strong></td>
+                                <td class="fw-bold">{{ comp.unit_cost_percent }}%</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div></div>
+    {% else %}
+        <div class="alert alert-info"><i class="fas fa-info-circle me-1"></i> ℹ️ Нет компонентов 3-го уровня затрат. Уровень 2 является конечным. <a href="/unit_cost/level2?year={{ year }}&month={{ month }}" class="alert-link"><i class="fas fa-arrow-left me-1"></i> Вернуться к уровню 2</a></div>
+    {% endif %}
+</div>
+</body>
+</html>

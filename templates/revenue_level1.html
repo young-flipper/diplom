@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выручка - уровень 1</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/x-icon">
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2><i class="fas fa-arrow-trend-up me-2"></i> Выручка - компоненты 1-го уровня</h2>
+            <p class="text-muted mb-0"><i class="far fa-calendar-alt me-1"></i> Период: {{ month }}.{{ year }}</p>
+        </div>
+        <div><a href="/dashboard?year={{ year }}&month={{ month }}&department_id={{ selected_department_id }}" class="btn btn-back btn-back-revenue"><i class="fas fa-arrow-left me-1"></i> Назад к дашборду</a></div>
+    </div>
+
+    <div class="metric-box">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h5 class="mb-0"><i class="fas fa-chart-line me-1"></i> Общая выручка</h5>
+                <h2 class="mt-2 mb-0">{{ total|format_rub }}</h2>
+            </div>
+            <div class="col-md-6 text-md-end">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fas fa-list me-1"></i> Состав выручки по компонентам 1-го уровня</h5>
+        </div>
+        <div class="card-body">
+            {% if components %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Компонент</th>
+                                <th>Значение</th>
+                                <th>Доля</th>
+                                <th>Индикация</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for comp in components %}
+                                {% set percent = (comp.value / total * 100) if total and total > 0 else 0 %}
+                                <tr onclick="window.location.href='/revenue/level2?year={{ year }}&month={{ month }}&parent={{ comp.code }}&department_id={{ selected_department_id }}'">
+                                    <td><strong><i class="fas fa-chart-simple me-1"></i> {{ comp.name }}</strong></td>
+                                    <td class="fw-bold text-nowrap">{{ comp.value|format_rub }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress" style="height: 8px; width: 80px;">
+                                                <div class="progress-bar" style="width: {{ percent }}%; background: #28a745;"></div>
+                                            </div>
+                                            <span class="text-muted small">{{ "%.1f"|format(percent) }}%</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        {% if percent > 50 %}
+                                            <span class="badge-danger"><i class="fas fa-exclamation-triangle me-1"></i> Ключевой</span>
+                                        {% elif percent > 20 %}
+                                            <span class="badge-warning"><i class="fas fa-chart-line me-1"></i> Значимый</span>
+                                        {% else %}
+                                            <span class="badge-positive"><i class="fas fa-check me-1"></i> Второстепенный</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-1"></i> Нет данных за выбранный период</div>{% endif %}
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-white"><h5 class="mb-0"><i class="fas fa-chart-pie me-1"></i> Структура выручки</h5></div>
+        <div class="card-body">
+            <div style="width: 100%; overflow-x: auto;">
+                <canvas id="structureChart" style="max-height: 350px; width: auto;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const labels = [], values = [];
+    {% for comp in components %}labels.push('{{ comp.name }}'); values.push({{ comp.value|default(0) }});{% endfor %}
+
+    if (labels.length > 0) {
+        const ctx = document.getElementById('structureChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#28a745', '#20c997', '#34ce57', '#40dc8e', '#5aeba6', '#74f2b4']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                layout: { padding: 20 },
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 15, font: { size: 12 }, padding: 15, usePointStyle: true } },
+                    tooltip: { callbacks: { label: function(context) {
+                        const label = context.label || '';
+                        const value = context.raw;
+                        const total = values.reduce((a, b) => a + b, 0);
+                        const percent = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                        return `${label}: ${percent}%`;
+                    } } }
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>УПЗ - уровень 1</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/x-icon">
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div><h2><i class="fas fa-chart-pie me-2"></i> Удельные затраты от выручки (УПЗ) - уровень 1</h2><p class="text-muted mb-0"><i class="far fa-calendar-alt me-1"></i> Период: {{ month }}.{{ year }}</p></div>
+        <div><a href="/dashboard?year={{ year }}&month={{ month }}&department_id={{ selected_department_id }}" class="btn btn-back btn-back-unit"><i class="fas fa-arrow-left me-1"></i> Назад к дашборду</a></div>
+    </div>
+    <div class="metric-box-unit"><div class="row align-items-center"><div class="col-md-6"><h5 class="mb-0"><i class="fas fa-chart-line me-1"></i> Общий УПЗ</h5><h2 class="mt-2 mb-0">{{ total|default(0) }}%</h2><small>соотношение затрат к выручке</small></div><div class="col-md-6 text-md-end"></div></div></div>
+    <div class="card"><div class="card-header bg-white"><h5 class="mb-0"><i class="fas fa-list me-1"></i> УПЗ по компонентам 1-го уровня</h5></div><div class="card-body">
+        {% if components %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr><th>Компонент затрат</th><th>УПЗ (%)</th><th>Оценка</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for comp in components %}
+                            <tr onclick="window.location.href='/unit_cost/level2?year={{ year }}&month={{ month }}&parent={{ comp.code }}&department_id={{ selected_department_id }}'">
+                                <td><strong><i class="fas fa-chart-simple me-1"></i> {{ comp.name }}</strong></td>
+                                <td class="fw-bold">{{ comp.unit_cost_percent }}%</td>
+                                <td class="text-nowrap">
+                                    {% if comp.unit_cost_percent > 50 %}
+                                        <span class="badge-high-uz"><i class="fas fa-exclamation-triangle me-1"></i> Критический</span>
+                                    {% elif comp.unit_cost_percent > 20 %}
+                                        <span class="badge-mid-uz"><i class="fas fa-chart-line me-1"></i> Существенный</span>
+                                    {% else %}
+                                        <span class="badge-low-uz"><i class="fas fa-check me-1"></i> Низкий</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-1"></i> Нет данных за выбранный период</div>{% endif %}
+    </div></div>
+</div>
+</body>
+</html>

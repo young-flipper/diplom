@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Затраты - уровень 3</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/x-icon">
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-year="{{ year }}" data-month="{{ month }}">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div><h2><i class="fas fa-arrow-trend-down me-2"></i> Затраты - компоненты 3-го уровня</h2><p class="text-muted mb-0"><i class="far fa-calendar-alt me-1"></i> Период: {{ month }}.{{ year }}</p></div>
+        <div><a href="/cost/level2?year={{ year }}&month={{ month }}&parent={{ level1_parent }}&department_id={{ selected_department_id }}" class="btn btn-back btn-back-cost"><i class="fas fa-arrow-left me-1"></i> Назад (уровень 2)</a></div>
+    </div>
+    <div class="metric-box" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <h5 class="mb-0 text-white">
+                    <i class="fas fa-search me-1"></i>
+                    Просмотр компонента:
+                    <strong style="word-break: break-word; hyphens: auto;">{{ parent_name or parent_code or 'выбранный компонент' }}</strong>
+                </h5>
+            </div>
+        </div>
+    </div>
+    <div class="card"><div class="card-header bg-white"><h5 class="mb-0"><i class="fas fa-list me-1"></i> Детализация до 3-го уровня</h5></div><div class="card-body">
+        {% if components %}
+            <div class="table-responsive">
+                <table class="table">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:30px;"></th>
+                            <th>Компонент</th>
+                            <th>Значение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for comp in components %}
+                            <tr class="component-row" data-component-code="{{ comp.code }}" data-component-type="cost">
+                                <td>
+                                    {% if user_role == 'director' and (selected_department_id == 1 or selected_department_id is none) %}
+                                        <span class="expand-icon" onclick="toggleDetails(this)">➕</span>
+                                    {% endif %}
+                                </td>
+                                <td><strong><i class="fas fa-chart-simple me-1"></i> {{ comp.name }}</strong></td>
+                                <td class="fw-bold text-dark">{{ comp.value|format_original(comp.unit) }}</td>
+                            </tr>
+                            <tr class="details-row" style="display: none;">
+                                <td colspan="3" class="p-0">
+                                    <div class="sub-table p-3">
+                                        <div class="spinner-border spinner-border-sm m-3" style="display: none;"></div>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered mb-0">
+                                                <thead>
+                                                    <tr><th><i class="fas fa-building me-1"></i> Подразделение</th><th><i class="fas fa-ruble-sign me-1"></i> Значение</th></tr>
+                                                </thead>
+                                                <tbody class="details-body">
+                                                    <tr><td colspan="2" class="text-muted"><i class="fas fa-spinner fa-pulse me-1"></i> Загрузка...</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info"><i class="fas fa-info-circle me-1"></i> ℹ️ Нет компонентов 3-го уровня для выбранного родителя. <a href="/cost/level2?year={{ year }}&month={{ month }}" class="alert-link"><i class="fas fa-arrow-left me-1"></i> Вернуться к уровню 2</a></div>
+        {% endif %}
+    </div></div>
+</div>
+</body>
+</html>

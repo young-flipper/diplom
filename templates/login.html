@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход в ИЦ</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/x-icon">
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}" rel="stylesheet">
+</head>
+<body class="login-page">
+<div class="container login-container">
+    <div class="card login-card">
+        <div class="card-header login-card-header text-center">
+            <div class="mb-2">
+                <img src="{{ url_for('static', filename='logo_ehp.png') }}" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+            </div>
+            <h4 class="mb-1">Электронный информационный центр</h4>
+            <small>Комбинат "Электрохимприбор"</small>
+        </div>
+        <div class="card-body p-4">
+            {% if error %}
+                <div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-1"></i> {{ error }}</div>
+            {% endif %}
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user me-1"></i> Логин</label>
+                    <input type="text" name="username" class="form-control" required autofocus>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock me-1"></i> Пароль</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 login-btn"><i class="fas fa-sign-in-alt me-1"></i> Войти в систему</button>
+            </form>
+            <hr>
+            <div class="text-muted small">
+                <strong><i class="fas fa-users me-1"></i> Тестовые учетные записи:</strong><br>
+                <i class="fas fa-user-tie me-1"></i> director / dir123 - Директор<br>
+                <i class="fas fa-hard-hat me-1"></i> chief1 / chief123 - Начальник цеха №001<br>
+                <i class="fas fa-hard-hat me-1"></i> chief2 / chief456 - Начальник цеха №083<br>
+                <i class="fas fa-hard-hat me-1"></i> chief3 / chief789 - Начальник цеха №112
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* ============================================================ */
+/* ОБЩИЕ СТИЛИ */
+/* ============================================================ */
+
+.header-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.card-header-custom { background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%); color: white; }
+.metric-card { text-align: center; padding: 20px; border-radius: 10px; transition: transform 0.2s; cursor: pointer; }
+.metric-card:hover { transform: translateY(-5px); }
+.metric-value { font-size: 2rem; font-weight: bold; }
+.filter-bar { background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+
+/* Карточки показателей */
+.revenue-card { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; }
+.cost-card { background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white; }
+.unit-card { background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%); color: white; }
+
+/* ============================================================ */
+/* ПЛАШКИ (БЕЙДЖИ) - ЕДИНЫЙ РАЗМЕР */
+/* ============================================================ */
+
+.badge-positive,
+.badge-warning,
+.badge-danger,
+.badge-high-cost,
+.badge-mid-cost,
+.badge-low-cost,
+.badge-high-uz,
+.badge-mid-uz,
+.badge-low-uz,
+.badge-leaf,
+.badge-parent,
+.badge-has-children,
+.badge-no-children {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* Цвета для плашек */
+.badge-positive { background: #28a745; color: white; }
+.badge-warning { background: #ffc107; color: #333; }
+.badge-danger { background: #dc3545; color: white; }
+.badge-leaf { background: #17a2b8; color: white; }
+.badge-parent { background: #6c757d; color: white; }
+.badge-has-children { background: #6c757d; color: white; }
+.badge-no-children { background: #28a745; color: white; }
+.badge-high-cost { background: #dc3545; color: white; }
+.badge-mid-cost { background: #ffc107; color: #333; }
+.badge-low-cost { background: #28a745; color: white; }
+.badge-high-uz { background: #dc3545; color: white; }
+.badge-mid-uz { background: #ffc107; color: #333; }
+.badge-low-uz { background: #28a745; color: white; }
+
+/* ============================================================ */
+/* КНОПКИ ДЕТАЛИЗАЦИИ - УВЕЛИЧЕННЫЕ */
+/* ============================================================ */
+
+.btn-level3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 5px 14px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-level3:hover {
+    background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Красная кнопка для затрат (опционально, если хотите差异化) */
+tr[data-component-type="cost"] .btn-level3 {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+tr[data-component-type="cost"] .btn-level3:hover {
+    background: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* ============================================================ */
+/* КНОПКИ "НАЗАД" */
+/* ============================================================ */
+
+.btn-back {
+    border: none;
+    font-size: 1rem;
+    border-radius: 25px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+    color: white;
+    font-weight: 500;
+}
+
+.btn-back i {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.btn-back:hover {
+    transform: translateX(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.btn-back-revenue {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.btn-back-revenue:hover {
+    background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+}
+
+.btn-back-cost {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.btn-back-cost:hover {
+    background: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+}
+
+.btn-back-unit {
+    background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);
+}
+
+.btn-back-unit:hover {
+    background: linear-gradient(135deg, #e8590c 0%, #fd7e14 100%);
+}
+
+.btn-back-dark {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+}
+
+.btn-back-dark:hover {
+    background: linear-gradient(135deg, #1a252f 0%, #0f1a1f 100%);
+}
+
+/* ============================================================ */
+/* МЕТРИЧЕСКИЕ БЛОКИ */
+/* ============================================================ */
+
+.metric-box { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.metric-box-cost { background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.metric-box-unit { background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%); color: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+
+/* ============================================================ */
+/* ТАБЛИЦЫ */
+/* ============================================================ */
+
+.table-hover tbody tr:hover { background: #f8f9fa; cursor: pointer; }
+
+/* Иконка развертки */
+.expand-icon { cursor: pointer; display: inline-block; width: 24px; text-align: center; font-weight: bold; }
+.expand-icon:hover { background: #e9ecef; border-radius: 4px; }
+
+/* Вложенные таблицы для детализации */
+.sub-table { margin-left: 30px; margin-top: 10px; margin-bottom: 10px; background: #f8f9fa; }
+.details-row { background: #f8f9fa; }
+
+/* ============================================================ */
+/* СТИЛИ ДЛЯ СТРАНИЦЫ ВХОДА */
+/* ============================================================ */
+
+body.login-page { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-container { max-width: 450px; width: 100%; margin: 0 auto; padding: 20px; }
+.login-card { border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 100%; }
+.login-card-header { background: #f8f9fa; color: #333; border-radius: 15px 15px 0 0 !important; padding: 20px; text-align: center; }
+.logo-img { max-width: 60px; height: auto; display: inline-block; }
+.login-btn { background: #2c3e50; border: none; }
+.login-btn:hover { background: #1a252f; }
+
+/* ============================================================ */
+/* АДАПТИВНАЯ ВЕРСТКА */
+/* ============================================================ */
+
+@media (max-width: 768px) {
+    .container { padding-left: 15px; padding-right: 15px; }
+    .header-logo { flex-wrap: wrap; justify-content: center; text-align: center; gap: 10px; }
+    .header-logo > div { text-align: center; }
+    .ms-auto { margin-left: 0 !important; width: 100%; text-align: center; margin-top: 10px; }
+    .filter-bar .row { flex-direction: column; gap: 10px; }
+    .filter-bar .col-md-2, .filter-bar .col-md-3 { width: 100%; }
+    .row.mb-4 { flex-direction: column; gap: 15px; }
+    .col-md-4, .col-md-6, .col-md-12 { width: 100%; }
+    .badge-positive, .badge-warning, .badge-danger,
+    .badge-high-cost, .badge-mid-cost, .badge-low-cost,
+    .badge-high-uz, .badge-mid-uz, .badge-low-uz,
+    .badge-leaf, .badge-parent, .badge-has-children, .badge-no-children {
+        white-space: normal;
+        word-break: keep-all;
+        padding: 4px 10px;
+        font-size: 0.7rem;
+    }
+    .btn-level3 { padding: 4px 10px; font-size: 0.7rem; }
+    .table { font-size: 13px; }
+    .metric-value { font-size: 1.5rem; }
+    h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 576px) {
+    .container { padding-left: 10px; padding-right: 10px; }
+    h2 { font-size: 1.2rem; }
+    .metric-value { font-size: 1.2rem; }
+    .metric-card { padding: 12px; }
+    .card-body { overflow-x: auto; }
+    .table { font-size: 11px; min-width: 500px; }
+    .table th, .table td { padding: 6px 4px; }
+    .badge-positive, .badge-warning, .badge-danger,
+    .badge-high-cost, .badge-mid-cost, .badge-low-cost,
+    .badge-high-uz, .badge-mid-uz, .badge-low-uz,
+    .badge-leaf, .badge-parent, .badge-has-children, .badge-no-children {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+    }
+    .btn-level3 { padding: 3px 8px; font-size: 0.65rem; }
+    .btn-outline-secondary { font-size: 0.75rem; padding: 4px 8px; }
+    .card-header h5 { font-size: 0.9rem; }
+    .card-body h3 { font-size: 1.1rem; }
+    .card-body h4 { font-size: 0.9rem; }
+    .card-body small { font-size: 0.65rem; }
+    .progress { width: 60px !important; }
+}
+
+@media (max-width: 400px) {
+    .table { font-size: 10px; min-width: 450px; }
+    .metric-card .metric-value { font-size: 1rem; }
+    .metric-card h5 { font-size: 0.8rem; }
+    .badge-positive, .badge-warning, .badge-danger,
+    .badge-high-cost, .badge-mid-cost, .badge-low-cost,
+    .badge-high-uz, .badge-mid-uz, .badge-low-uz,
+    .badge-leaf, .badge-parent, .badge-has-children, .badge-no-children {
+        font-size: 0.6rem;
+        padding: 2px 6px;
+    }
+    .btn-level3 { padding: 2px 6px; font-size: 0.6rem; }
+}
+
+/* Progress bar */
+.progress { min-width: 60px; }

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ИЦ - Главная</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/x-icon">
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<div class="container mt-4">
+    <div class="header-logo">
+        <img src="{{ url_for('static', filename='logo_ehp.png') }}" alt="Logo" height="60" onerror="this.style.display='none'">
+        <div>
+            <h2 class="mb-0">Комбинат "Электрохимприбор"</h2>
+            <small class="text-muted"><i class="fas fa-chart-pie me-1"></i> Электронный информационный центр генерального директора</small>
+        </div>
+        <div class="ms-auto">
+            <span class="badge bg-secondary fs-6 py-2 px-3"><i class="fas fa-user me-2"></i> {{ user_name }} ({{ user_role }})</span>
+            <a href="/logout" class="btn btn-outline-danger ms-2 py-2 px-3"><i class="fas fa-sign-out-alt me-2"></i> Выйти</a>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="row align-items-end">
+            <div class="col-md-2">
+                <label class="form-label fw-bold"><i class="far fa-calendar-alt me-1"></i> Год:</label>
+                <select id="yearSelect" class="form-select" onchange="changeYear()">
+                    {% for y in available_years %}
+                        <option value="{{ y.year }}" {% if y.year == year %}selected{% endif %}>{{ y.year }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold"><i class="far fa-calendar-check me-1"></i> Месяц:</label>
+                <select id="monthSelect" class="form-select" onchange="changePeriod()">
+                    {% for period in available_periods %}
+                        <option value="{{ period.year }}-{{ period.month }}" {% if period.year == year and period.month == month %}selected{% endif %}>{{ period.month|month_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold"><i class="fas fa-building me-1"></i> Подразделение:</label>
+                <select id="departmentSelect" class="form-select" onchange="changeDepartment()">
+                    {% for dept in departments %}
+                        <option value="{{ dept.id }}" {% if dept.id == selected_department_id %}selected{% endif %}>{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок План/Факт - Выручка и Затраты -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-line me-2"></i>
+                        План/Факт - Выручка
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-calendar me-1"></i> План</small>
+                            <h4 class="mb-0 text-success">{{ planned_revenue|format_rub }}</h4>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-chart-simple me-1"></i> Факт</small>
+                            <h4 class="mb-0">{{ revenue_total|format_rub }}</h4>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-arrow-trend-up me-1"></i> Отклонение</small>
+                            <h4 class="mb-0 {% if revenue_deviation >= 0 %}text-success{% else %}text-danger{% endif %}">
+                                {% if revenue_deviation >= 0 %}+{% endif %}{{ revenue_deviation|format_rub }}
+                            </h4>
+                            <small class="{% if revenue_dev_percent >= 0 %}text-success{% else %}text-danger{% endif %}">
+                                ({% if revenue_dev_percent >= 0 %}+{% endif %}{{ revenue_dev_percent }}%)
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-line fa-flip-horizontal me-2"></i>
+                        План/Факт - Затраты
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-calendar me-1"></i> План</small>
+                            <h4 class="mb-0 text-danger">{{ planned_cost|format_rub }}</h4>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-chart-simple me-1"></i> Факт</small>
+                            <h4 class="mb-0">{{ cost_total|format_rub }}</h4>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-arrow-trend-down me-1"></i> Отклонение</small>
+                            <h4 class="mb-0 {% if cost_deviation <= 0 %}text-success{% else %}text-danger{% endif %}">
+                                {% if cost_deviation >= 0 %}+{% endif %}{{ cost_deviation|format_rub }}
+                            </h4>
+                            <small class="{% if cost_dev_percent <= 0 %}text-success{% else %}text-danger{% endif %}">
+                                ({% if cost_dev_percent >= 0 %}+{% endif %}{{ cost_dev_percent }}%)
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок План/Факт - УПЗ -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%); color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-percent me-2"></i>
+                        План/Факт - Удельные затраты (УПЗ)
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-calendar me-1"></i> План</small>
+                            <h3 class="mb-0">{{ planned_unit_cost }}%</h3>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-chart-simple me-1"></i> Факт</small>
+                            <h3 class="mb-0">{{ unit_cost }}%</h3>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted"><i class="fas fa-arrow-right-arrow-left me-1"></i> Отклонение</small>
+                            <h3 class="mb-0 {% if unit_cost <= planned_unit_cost %}text-success{% else %}text-danger{% endif %}">
+                                {% set uz_deviation = unit_cost - planned_unit_cost %}
+                                {% if uz_deviation >= 0 %}+{% endif %}{{ "%.2f"|format(uz_deviation) }} п.п.
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карточки-метрики -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="metric-card revenue-card" onclick="window.location.href='/revenue/level1?year={{ year }}&month={{ month }}&department_id={{ selected_department_id }}'">
+                <h5><i class="fas fa-arrow-trend-up me-1"></i> Выручка</h5>
+                <div class="metric-value">{{ revenue_total|format_rub }}</div>
+                <small><i class="fas fa-arrow-right me-1"></i> Нажмите для детализации</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-card cost-card" onclick="window.location.href='/cost/level1?year={{ year }}&month={{ month }}&department_id={{ selected_department_id }}'">
+                <h5><i class="fas fa-arrow-trend-down me-1"></i> Затраты</h5>
+                <div class="metric-value">{{ cost_total|format_rub }}</div>
+                <small><i class="fas fa-arrow-right me-1"></i> Нажмите для детализации</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-card unit-card" onclick="window.location.href='/unit_cost/level1?year={{ year }}&month={{ month }}&department_id={{ selected_department_id }}'">
+                <h5><i class="fas fa-chart-pie me-1"></i> Удельные затраты</h5>
+                <div class="metric-value">{{ unit_cost|default(0) }}%</div>
+                <small><i class="fas fa-arrow-right me-1"></i> Нажмите для детализации</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Графики -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header card-header-custom">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i> Динамика выручки за {{ year }} год</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueChart" height="200"></canvas>
+                    {% if not revenue_chart_data %}
+                        <div class="alert alert-warning mt-3 mb-0">Нет данных для отображения графика за {{ year }} год</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header card-header-custom">
+                    <h5 class="mb-0"><i class="fas fa-chart-line fa-flip-horizontal me-2"></i> Динамика затрат за {{ year }} год</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="costChart" height="200"></canvas>
+                    {% if not cost_chart_data %}
+                        <div class="alert alert-warning mt-3 mb-0">Нет данных для отображения графика за {{ year }} год</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        syncFiltersFromURL();
+        {% if revenue_chart_data %}
+            initRevenueChart({{ month_names_revenue|tojson }}, {{ revenue_chart_data|tojson }});
+        {% endif %}
+        {% if cost_chart_data %}
+            initCostChart({{ month_names_cost|tojson }}, {{ cost_chart_data|tojson }});
+        {% endif %}
+    });
+</script>
+</body>
+</html>
